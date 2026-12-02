@@ -4,7 +4,7 @@
  */
 
 import { expect } from "chai";
-import esrecurse from "esrecurse";
+import Visitor from "../lib/visitor.js";
 import espree from "./util/espree.js";
 import { analyze, PatternVisitor } from "../lib/index.js";
 
@@ -111,14 +111,14 @@ describe("visitor keys in patterns", () => {
 		});
 
 		it("should reuse the visitor keys and fallback of the source visitor when one is given", () => {
-			const source = new esrecurse.Visitor(null, options);
+			const source = new Visitor(null, options);
 			const { names } = visitCustomPattern(source, {});
 
 			expect(names).to.eql(["a"]);
 		});
 
 		it("should ignore the options when a source visitor is given", () => {
-			const source = new esrecurse.Visitor(null, { fallback: "none" });
+			const source = new Visitor(null, { fallback: "none" });
 
 			expect(() => {
 				visitCustomPattern(source, options);

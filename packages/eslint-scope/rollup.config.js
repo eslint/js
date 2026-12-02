@@ -1,6 +1,6 @@
 export default {
 	input: "./lib/index.js",
-	external: ["estraverse", "esrecurse"],
+	external: ["estraverse"],
 	treeshake: false,
 	output: {
 		format: "cjs",

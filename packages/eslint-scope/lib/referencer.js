@@ -23,7 +23,7 @@
 */
 
 import estraverse from "estraverse";
-import esrecurse from "esrecurse";
+import Visitor from "./visitor.js";
 import Reference from "./reference.js";
 import Variable from "./variable.js";
 import PatternVisitor from "./pattern-visitor.js";
@@ -76,7 +76,7 @@ function traverseIdentifierInPattern(
 /**
  * Visitor for import specifiers.
  */
-class Importer extends esrecurse.Visitor {
+class Importer extends Visitor {
 	constructor(declaration, referencer) {
 		super(null, referencer.options);
 		this.declaration = declaration;
@@ -130,7 +130,7 @@ class Importer extends esrecurse.Visitor {
  * Referencing variables and creating bindings.
  * @implements {types.Referencer}
  */
-class Referencer extends esrecurse.Visitor {
+class Referencer extends Visitor {
 	constructor(options, scopeManager) {
 		super(null, options);
 		this.options = options;

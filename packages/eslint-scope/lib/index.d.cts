@@ -29,12 +29,52 @@
 // Imports
 //------------------------------------------------------------------------------
 
-import type { Visitor, VisitorOptions } from "esrecurse";
 import type * as ESTree from "estree";
 
 //------------------------------------------------------------------------------
 // Helpers
 //------------------------------------------------------------------------------
+
+/**
+ * Options for the Visitor constructor.
+ */
+interface VisitorOptions {
+	/**
+	 * Fallback strategy for unknown node types.
+	 * @default 'iteration'
+	 */
+	fallback?: "iteration" | ((node: any) => string[]);
+
+	/**
+	 * Custom keys for child nodes by node type.
+	 * @default {}
+	 */
+	childVisitorKeys?: Record<string, string[]>;
+}
+
+/**
+ * A visitor class for recursively traversing ECMAScript AST.
+ */
+declare class Visitor {
+	/**
+	 * Creates a new Visitor instance.
+	 * @param visitor The object that holds the node handlers.
+	 * @param options Configuration options for the visitor.
+	 */
+	constructor(visitor?: Visitor | null, options?: VisitorOptions | null);
+
+	/**
+	 * Visits a node, invoking the appropriate handler.
+	 * @param node The AST node to visit.
+	 */
+	visit(node: any): void;
+
+	/**
+	 * Visits the children of a node based on childVisitorKeys.
+	 * @param node The AST node whose children to visit.
+	 */
+	visitChildren(node: any): void;
+}
 
 interface JSXIdentifier extends ESTree.BaseNode {
 	type: "JSXIdentifier";
