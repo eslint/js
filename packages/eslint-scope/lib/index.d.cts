@@ -49,8 +49,8 @@ interface JSXIdentifier extends ESTree.BaseNode {
  */
 export interface VisitorOptions {
 	/**
-	 * Fallback strategy for unknown node types.
-	 * @default 'iteration'
+	 * Fallback strategy for unknown node types. When omitted, visiting an
+	 * unknown node type throws an error.
 	 */
 	fallback?: "iteration" | ((node: any) => string[]);
 
@@ -69,12 +69,12 @@ declare class Visitor {
 	 * Creates a new Visitor instance.
 	 * @param visitor The object that holds the node handlers.
 	 * @param options Configuration options for the visitor.
-	 * @param keysSource A visitor whose visitor keys and fallback to reuse instead of building them from `options`.
+	 * @param keysSource A pattern visitor or referencer whose visitor keys and fallback to reuse instead of building them from `options`.
 	 */
 	constructor(
 		visitor?: Visitor | null,
 		options?: VisitorOptions | null,
-		keysSource?: Visitor,
+		keysSource?: PatternVisitor | Referencer,
 	);
 
 	/**
@@ -957,7 +957,7 @@ export class PatternVisitor extends Visitor {
 		options: VisitorOptions | null | undefined,
 		rootPattern: ESTree.Pattern,
 		callback: PatternVisitorCallback,
-		keysSource?: Visitor,
+		keysSource?: PatternVisitor | Referencer,
 	);
 
 	rootPattern: ESTree.Pattern;
