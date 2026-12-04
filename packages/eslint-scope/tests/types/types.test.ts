@@ -476,6 +476,21 @@ const patternVisitor = new eslintScope.PatternVisitor(
 	},
 );
 
+// PatternVisitor with a source visitor for its visitor keys
+new eslintScope.PatternVisitor(
+	{},
+	rootPattern,
+	() => {},
+	patternVisitor satisfies eslintScope.Visitor,
+);
+
+const visitorOptions: eslintScope.VisitorOptions = {
+	fallback: "iteration",
+	childVisitorKeys: { TestExpression: ["argument"] },
+};
+
+new eslintScope.PatternVisitor(visitorOptions, rootPattern, () => {});
+
 // $ExpectType Pattern
 patternVisitor.rootPattern;
 

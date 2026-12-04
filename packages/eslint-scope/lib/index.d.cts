@@ -35,10 +35,19 @@ import type * as ESTree from "estree";
 // Helpers
 //------------------------------------------------------------------------------
 
+interface JSXIdentifier extends ESTree.BaseNode {
+	type: "JSXIdentifier";
+	name: string;
+}
+
+//------------------------------------------------------------------------------
+// Exports
+//------------------------------------------------------------------------------
+
 /**
  * Options for the Visitor constructor.
  */
-interface VisitorOptions {
+export interface VisitorOptions {
 	/**
 	 * Fallback strategy for unknown node types.
 	 * @default 'iteration'
@@ -60,8 +69,13 @@ declare class Visitor {
 	 * Creates a new Visitor instance.
 	 * @param visitor The object that holds the node handlers.
 	 * @param options Configuration options for the visitor.
+	 * @param keysSource A visitor whose visitor keys and fallback to reuse instead of building them from `options`.
 	 */
-	constructor(visitor?: Visitor | null, options?: VisitorOptions | null);
+	constructor(
+		visitor?: Visitor | null,
+		options?: VisitorOptions | null,
+		keysSource?: Visitor,
+	);
 
 	/**
 	 * Visits a node, invoking the appropriate handler.
@@ -76,14 +90,8 @@ declare class Visitor {
 	visitChildren(node: any): void;
 }
 
-interface JSXIdentifier extends ESTree.BaseNode {
-	type: "JSXIdentifier";
-	name: string;
-}
-
-//------------------------------------------------------------------------------
-// Exports
-//------------------------------------------------------------------------------
+// `Visitor` is not a runtime export of this package, so only its type is exported.
+export type { Visitor };
 
 /**
  * Options for scope analysis.
@@ -949,6 +957,7 @@ export class PatternVisitor extends Visitor {
 		options: VisitorOptions | null | undefined,
 		rootPattern: ESTree.Pattern,
 		callback: PatternVisitorCallback,
+		keysSource?: Visitor,
 	);
 
 	rootPattern: ESTree.Pattern;
