@@ -49,7 +49,8 @@ interface JSXIdentifier extends ESTree.BaseNode {
  */
 export interface VisitorOptions {
 	/**
-	 * Fallback strategy for unknown node types. When omitted, visiting an
+	 * Fallback strategy for unknown node types. When the visitor has neither
+	 * a fallback from this option nor one from a `keysSource`, visiting an
 	 * unknown node type throws an error.
 	 */
 	fallback?: "iteration" | ((node: any) => string[]);
