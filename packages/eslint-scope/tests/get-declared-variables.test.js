@@ -22,11 +22,9 @@
 //  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import { expect } from "chai";
-import esrecurse from "esrecurse";
+import Visitor from "../lib/visitor.js";
 import espree from "./util/espree.js";
 import { analyze } from "../lib/index.js";
-
-const { visit } = esrecurse;
 
 describe("ScopeManager.prototype.getDeclaredVariables", () => {
 	/**
@@ -43,7 +41,7 @@ describe("ScopeManager.prototype.getDeclaredVariables", () => {
 			sourceType: "module",
 		});
 
-		visit(ast, {
+		new Visitor({
 			[type](node) {
 				const expected = expectedNamesList.shift();
 				const actual = scopeManager.getDeclaredVariables(node);
@@ -59,7 +57,7 @@ describe("ScopeManager.prototype.getDeclaredVariables", () => {
 
 				this.visitChildren(node);
 			},
-		});
+		}).visit(ast);
 
 		expect(expectedNamesList).to.have.length(0);
 	}

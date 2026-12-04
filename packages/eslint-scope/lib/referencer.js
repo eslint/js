@@ -23,7 +23,7 @@
 */
 
 import estraverse from "estraverse";
-import esrecurse from "esrecurse";
+import Visitor from "./visitor.js";
 import Reference from "./reference.js";
 import Variable from "./variable.js";
 import PatternVisitor from "./pattern-visitor.js";
@@ -41,6 +41,7 @@ const { Syntax } = estraverse;
  * @param {ESTree.Pattern} rootPattern root pattern
  * @param {?Referencer} referencer referencer
  * @param {types.PatternVisitorCallback} callback callback
+ * @param {?Referencer} keysSource the visitor whose visitor keys the pattern visitor reuses
  * @returns {void}
  */
 function traverseIdentifierInPattern(
@@ -48,9 +49,15 @@ function traverseIdentifierInPattern(
 	rootPattern,
 	referencer,
 	callback,
+	keysSource,
 ) {
 	// Call the callback at left hand identifier nodes, and Collect right hand nodes.
-	const visitor = new PatternVisitor(options, rootPattern, callback);
+	const visitor = new PatternVisitor(
+		options,
+		rootPattern,
+		callback,
+		keysSource,
+	);
 
 	visitor.visit(rootPattern);
 
@@ -69,7 +76,7 @@ function traverseIdentifierInPattern(
 /**
  * Visitor for import specifiers.
  */
-class Importer extends esrecurse.Visitor {
+class Importer extends Visitor {
 	constructor(declaration, referencer) {
 		super(null, referencer.options);
 		this.declaration = declaration;
@@ -123,7 +130,7 @@ class Importer extends esrecurse.Visitor {
  * Referencing variables and creating bindings.
  * @implements {types.Referencer}
  */
-class Referencer extends esrecurse.Visitor {
+class Referencer extends Visitor {
 	constructor(options, scopeManager) {
 		super(null, options);
 		this.options = options;
@@ -184,6 +191,7 @@ class Referencer extends esrecurse.Visitor {
 			node,
 			visitPatternOptions.processRightHandNodes ? this : null,
 			visitPatternCallback,
+			this,
 		);
 	}
 
