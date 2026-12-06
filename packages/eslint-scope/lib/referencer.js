@@ -78,7 +78,7 @@ function traverseIdentifierInPattern(
  */
 class Importer extends Visitor {
 	constructor(declaration, referencer) {
-		super(null, referencer.options);
+		super(null, referencer.options, referencer);
 		this.declaration = declaration;
 		this.referencer = referencer;
 	}
