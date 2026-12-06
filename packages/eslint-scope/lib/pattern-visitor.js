@@ -23,7 +23,7 @@
 */
 
 import estraverse from "estraverse";
-import esrecurse from "esrecurse";
+import Visitor from "./visitor.js";
 
 /** @import * as types from "eslint-scope" */
 
@@ -42,7 +42,7 @@ function getLast(xs) {
  * Visitor for destructuring patterns.
  * @implements {types.PatternVisitor}
  */
-class PatternVisitor extends esrecurse.Visitor {
+class PatternVisitor extends Visitor {
 	static isPattern(node) {
 		const nodeType = node.type;
 
@@ -56,8 +56,14 @@ class PatternVisitor extends esrecurse.Visitor {
 		);
 	}
 
-	constructor(options, rootPattern, callback) {
-		super(null, options);
+	constructor(options, rootPattern, callback, keysSource) {
+		/*
+		 * Building the visitor keys from `options.childVisitorKeys` copies the
+		 * default visitor keys. A pattern visitor is created for every
+		 * declaration, parameter and assignment target, so reuse the keys the
+		 * referencer already built when one is given.
+		 */
+		super(null, options, keysSource);
 		this.rootPattern = rootPattern;
 		this.callback = callback;
 		this.assignments = [];

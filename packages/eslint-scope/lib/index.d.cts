@@ -29,7 +29,6 @@
 // Imports
 //------------------------------------------------------------------------------
 
-import type { Visitor, VisitorOptions } from "esrecurse";
 import type * as ESTree from "estree";
 
 //------------------------------------------------------------------------------
@@ -44,6 +43,56 @@ interface JSXIdentifier extends ESTree.BaseNode {
 //------------------------------------------------------------------------------
 // Exports
 //------------------------------------------------------------------------------
+
+/**
+ * Options for the Visitor constructor.
+ */
+export interface VisitorOptions {
+	/**
+	 * Fallback strategy for unknown node types. When the visitor has neither
+	 * a fallback from this option nor one from a `keysSource`, visiting an
+	 * unknown node type throws an error.
+	 */
+	fallback?: "iteration" | ((node: any) => string[]);
+
+	/**
+	 * Custom keys for child nodes by node type.
+	 * @default {}
+	 */
+	childVisitorKeys?: Record<string, string[]>;
+}
+
+/**
+ * A visitor class for recursively traversing ECMAScript AST.
+ */
+declare class Visitor {
+	/**
+	 * Creates a new Visitor instance.
+	 * @param visitor The object that holds the node handlers.
+	 * @param options Configuration options for the visitor.
+	 * @param keysSource A pattern visitor or referencer whose visitor keys and fallback to reuse instead of building them from `options`.
+	 */
+	constructor(
+		visitor?: Visitor | null,
+		options?: VisitorOptions | null,
+		keysSource?: PatternVisitor | Referencer,
+	);
+
+	/**
+	 * Visits a node, invoking the appropriate handler.
+	 * @param node The AST node to visit.
+	 */
+	visit(node: any): void;
+
+	/**
+	 * Visits the children of a node based on childVisitorKeys.
+	 * @param node The AST node whose children to visit.
+	 */
+	visitChildren(node: any): void;
+}
+
+// `Visitor` is not a runtime export of this package, so only its type is exported.
+export type { Visitor };
 
 /**
  * Options for scope analysis.
@@ -909,6 +958,7 @@ export class PatternVisitor extends Visitor {
 		options: VisitorOptions | null | undefined,
 		rootPattern: ESTree.Pattern,
 		callback: PatternVisitorCallback,
+		keysSource?: PatternVisitor | Referencer,
 	);
 
 	rootPattern: ESTree.Pattern;
