@@ -34,7 +34,7 @@ const evk = require("eslint-visitor-keys");
 
 ### evk.KEYS
 
-> type: `{ readonly [type: string]: readonly string[] }`
+> type: `VisitorKeys`
 
 Visitor keys. These keys are frozen.
 
@@ -71,7 +71,7 @@ console.log(evk.getKeys(node)); // → ["type", "left", "right"]
 
 ### evk.unionWith(additionalKeys)
 
-> type: `(additionalKeys: { readonly [type: string]: readonly string[] }) => { readonly [type: string]: readonly string[] }`
+> type: `(additionalKeys: VisitorKeys) => VisitorKeys`
 
 Make the union set with `evk.KEYS` and the given keys.
 
