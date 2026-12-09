@@ -34,11 +34,13 @@ const evk = require("eslint-visitor-keys");
 
 ### evk.KEYS
 
-> type: `{ [type: string]: string[] | undefined }`
+> type: `{ readonly [type: string]: readonly string[] }`
 
-Visitor keys. This keys are frozen.
+Visitor keys. These keys are frozen.
 
 This is an object. Keys are the type of [ESTree] nodes. Their values are an array of property names which have child nodes.
+
+If a node type is not in the object, its value is `undefined`.
 
 For example:
 
@@ -48,7 +50,7 @@ console.log(evk.KEYS.AssignmentExpression) // → ["left", "right"]
 
 ### evk.getKeys(node)
 
-> type: `(node: object) => string[]`
+> type: `(node: object) => readonly string[]`
 
 Get the visitor keys of a given AST node.
 
@@ -69,12 +71,14 @@ console.log(evk.getKeys(node)); // → ["type", "left", "right"]
 
 ### evk.unionWith(additionalKeys)
 
-> type: `(additionalKeys: object) => { [type: string]: string[] | undefined }`
+> type: `(additionalKeys: { readonly [type: string]: readonly string[] }) => { readonly [type: string]: readonly string[] }`
 
 Make the union set with `evk.KEYS` and the given keys.
 
 - The order of keys is, `additionalKeys` is at first, then `evk.KEYS` is concatenated after that.
 - It removes duplicated keys as keeping the first one.
+
+If a node type is not in the returned object, its value is `undefined`.
 
 For example:
 
