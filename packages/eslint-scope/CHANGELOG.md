@@ -1,5 +1,12 @@
 # Changelog
 
+## [9.1.3](https://github.com/eslint/js/compare/eslint-scope-v9.1.2...eslint-scope-v9.1.3) (2026-12-11)
+
+
+### Performance Improvements
+
+* reuse referencer visitor keys in pattern visitors ([#781](https://github.com/eslint/js/issues/781)) ([02b3d80](https://github.com/eslint/js/commit/02b3d80d74074a0a226e74798c5cbfc731b3a6c2))
+
 ## [9.1.2](https://github.com/eslint/js/compare/eslint-scope-v9.1.1...eslint-scope-v9.1.2) (2026-03-04)
 
 
