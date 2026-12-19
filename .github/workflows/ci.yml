@@ -93,7 +93,7 @@ jobs:
             - name: Check dist types compile (TypeScript 5.x)
               run: npm run test:types:5.x
 
-            - name: Check dist types compile (TypeScript 7 preview)
+            - name: Check dist types compile (TypeScript 7.x)
               run: npm run test:types:7.x
 
     are-the-types-wrong:
